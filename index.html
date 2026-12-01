@@ -261,7 +261,7 @@ function startRace(){
  for(let k=0;k<nb;k++)mk(COL[(CFG.color+1+k)%6],{bot:1,sk:sk*(.96+Math.random()*.08),off:(k%2?1:-1)*(1+Math.random()*3.5),n:k+1,slot:k});
  cars.forEach(c=>grid(c,(N-6-(c.slot>>1)*4+N)%N,c.slot&1?3:-3));
  if(rc)Object.assign(rc,{tx:rc.x,tz:rc.z,tp:rc.p,tvx:0,tvz:0,tw:0,ts:0,tb:0,rt:performance.now()});
- makeCones();LAPS=mode=='free'||mode=='ghost'?0:CFG.laps;T0=0;rec=[];lastRec=-1;gk=0;if(gc){rmCar(gc);gc=null}if(mode=='ghost'){gLoad();gc=mkGhost();toast(ghost?'Гонись за рекордом '+fm(ghost.t):'Проедь круг, и я запишу призрака')}state='cd';cdT=3.6;cps=me.p;show(null)}
+ makeCones();LAPS=mode=='free'||mode=='ghost'?0:CFG.laps;T0=0;rec=[];lastRec=-1;gk=0;if(gc){rmCar(gc);gc=null}if(mode=='ghost'){gLoad();gc=mkGhost();toast(ghost?'Гонись за рекордом '+fm(ghost.t):'Проедь два круга: первый засчитается, со второго запишется призрак')}state='cd';cdT=3.6;cps=me.p;show(null)}
 function toMenu(){leaveNet();state='menu';mode=null;if(gc){rmCar(gc);gc=null}cones.forEach(c=>world.remove(c.m));cones=[];rc=null;$('cd').textContent='';preview();show('m0')}
 const chp=(lb,k,vals,labs)=>`<div class=lb>${lb}</div><div class=ch>${vals.map((v,i)=>`<div class="c${CFG[k]==v?' s':''}" data-k=${k} data-v=${v}>${labs?labs[i]:v}</div>`).join('')}</div>`;
 function thumb(cv,d){const x=cv.getContext('2d');x.clearRect(0,0,84,56);x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#dfe9ff';x.beginPath();
@@ -285,7 +285,7 @@ function showRes(){
  if(!i){for(let k=0;k<80;k++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}vw;width:${6+Math.random()*7}px;background:hsl(${Math.random()*360},90%,60%);animation-duration:${2.4+Math.random()*2.6}s;animation-delay:${Math.random()*1.4}s`;$('res').appendChild(e);setTimeout(()=>e.remove(),7000)}
   if(ac&&!mute)[523,659,784,1047].forEach((f,k)=>{const t=ac.currentTime+k*.14,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.6)})}
  clearInterval(rtm);rtm=setInterval(()=>{const e=$('rws');if(e&&$('res').classList.contains('on'))e.innerHTML=rows();else clearInterval(rtm)},1000)}
-const GO={home:()=>toMenu(),free(){mode='free';settings()},bots(){mode='bots';settings()},net(){mode='net';ns(`<p class=nt>Онлайн: короткий код из 4 символов, работает по LTE и Wi-Fi (нужен интернет). Без интернета: точка доступа и обмен длинными кодами.</p><div class=btn data-go=room>Создать комнату</div><div class=btn data-go=rjoin>Войти по коду</div><div class="btn sec" data-go=hs>Без интернета (точка доступа)</div>`)},
+const GO={home:()=>toMenu(),free(){mode='free';settings()},ghost(){mode='ghost';settings()},bots(){mode='bots';settings()},net(){mode='net';ns(`<p class=nt>Онлайн: короткий код из 4 символов, работает по LTE и Wi-Fi (нужен интернет). Без интернета: точка доступа и обмен длинными кодами.</p><div class=btn data-go=room>Создать комнату</div><div class=btn data-go=rjoin>Войти по коду</div><div class="btn sec" data-go=hs>Без интернета (точка доступа)</div>`)},
  start(){if(mode=='net'){if(!net.host){toast('Реванш запускает хост');return}if(!net.on){toast('Нет соединения');return}sendCfg();send({t:'go'})}startRace()}};
 document.addEventListener('click',e=>{
  const c=e.target.closest('[data-k]');
